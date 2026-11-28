@@ -4,145 +4,96 @@
 #include <dt-bindings/zmk/pointing.h>
 
 &mt {
-    flavor = "balanced";
-    quick-tap-ms = <0>;
+  flavor = "balanced";
+  quick-tap-ms = <0>;
 };
 
 &trackball {
-    automouse-layer = <4>;
-    scroll-layers = <5>;
+  automouse-layer = <4>;
+  scroll-layers = <5>;
 
-    // arrows {
-    //     layers = <3>;
-    //     bindings =
-    //         <&kp RIGHT_ARROW>,
-    //         <&kp LEFT_ARROW>,
-    //         <&kp UP_ARROW>,
-    //         <&kp DOWN_ARROW>;
-    //     tick = <10>;
-    //     wait-ms = <5>;
-    //     tap-ms = <5>;
-    // };
+  // arrows {
+  //   layers = <3>;
+  //   bindings =
+  //     <&kp RIGHT_ARROW>,
+  //     <&kp LEFT_ARROW>,
+  //     <&kp UP_ARROW>,
+  //     <&kp DOWN_ARROW>;
+  //   tick = <10>;
+  //   wait-ms = <5>;
+  //   tap-ms = <5>;
+  // };
 };
 
 / {
-    combos {
-        compatible = "zmk,combos";
+  keymap {
+    compatible = "zmk,keymap";
 
-        tab {
-            bindings = <&kp TAB>;
-            key-positions = <11 12>;
-        };
+    default_layer {
+      bindings = <
+&kp Q             &kp W           &kp E         &kp R       &kp T                                         &kp Y  &kp U  &kp I     &kp O     &kp P
+&kp A             &kp S           &kp D         &kp F       &kp G         &none          &none            &kp H  &kp J  &kp K     &kp L     &kp ENTER
+&mt LEFT_SHIFT Z  &kp X           &kp C         &kp V       &kp B         &none          &none            &kp N  &kp M  &mkp MB1  &mkp MB2  &mt RIGHT_SHIFT MINUS
+&kp LGUI          &mt LCTRL COMMA &mt LALT DOT  &lt 1 TAB   &lt 2 LANG1   &lt 3 LANG2    &mt RGUI SPACE   &kp BACKSPACE                         &mt RCTRL ESCAPE
+      >;
 
-        shift_tab {
-            bindings = <&kp LS(TAB)>;
-            key-positions = <12 13>;
-        };
-
-        muhennkann {
-            bindings = <&to_layer_0 INT_MUHENKAN>;
-            key-positions = <11 10>;
-        };
-
-        double_quotation {
-            bindings = <&kp DOUBLE_QUOTES>;
-            key-positions = <20 21>;
-        };
-
-        eq {
-            bindings = <&kp EQUAL>;
-            key-positions = <24 25>;
-        };
+      sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>, <&inc_dec_kp 0 0>;
     };
 
-    macros {
-        to_layer_0: to_layer_0 {
-            compatible = "zmk,behavior-macro-one-param";
-            #binding-cells = <1>;
-            bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
-            label = "TO_LAYER_0";
-        };
+    SYMBOL {
+      bindings = <
+&kp EXCLAMATION  &kp AT_SIGN  &kp HASH      &kp DOLLAR       &kp PERCENT                                   &kp SLASH       &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp LESS_THAN  &kp GREATER_THAN
+&kp CARET        &kp AMPERSAND &kp ASTERISK &kp PLUS         &kp EQUAL     &trans          &trans          &kp UNDERSCORE  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp SEMICOLON  &kp COLON
+&kp GRAVE        &kp TILDE    &kp SLASH     &kp EXCLAMATION  &kp QUESTION  &trans          &trans          &kp PIPE        &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp SQT        &kp DOUBLE_QUOTES
+&kp LGUI         &kp LCTRL    &kp LALT      &none            &none         &kp LEFT_SHIFT  &kp SPACE       &kp BACKSPACE                                                                &kp BACKSLASH
+      >;
     };
 
-    behaviors {
-        lt_to_layer_0: lt_to_layer_0 {
-            compatible = "zmk,behavior-hold-tap";
-            label = "LAYER_TAP_TO_0";
-            bindings = <&mo>, <&to_layer_0>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-        };
+    NUM_NAV {
+      bindings = <
+&to 0             &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &none                                     &kp SLASH          &kp HOME             &kp UP_ARROW    &kp END          &kp RIGHT_ALT
+&kp KP_NUMBER_0   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &none   &trans          &trans            &kp PG_UP          &kp LEFT_ARROW       &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp ENTER
+&kp LEFT_SHIFT    &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &none   &trans          &trans            &kp LA(LEFT_ARROW) &kp LA(RIGHT_ARROW)  &mkp MB1        &mkp MB2         &kp MINUS
+&kp LGUI          &mt LCTRL COMMA  &mt LALT DOT     &none            &none   &kp LEFT_SHIFT  &kp SPACE         &kp BACKSPACE                                                            &kp DELETE
+      >;
     };
 
-    keymap {
-        compatible = "zmk,keymap";
+    FUNC_SHORTCUT {
+      bindings = <
+&mo 6           &kp F7     &kp F8    &kp F9  &kp F10                                &kp LG(LEFT_ARROW)  &kp LG(RIGHT_ARROW)  &kp LG(LEFT_BRACKET)    &kp LG(RIGHT_BRACKET)    &kp LG(LS(N4))
+&kp LCTRL       &kp F4     &kp F5    &kp F6  &kp F11  &trans    &trans              &kp LC(LG(LEFT_ARROW))  &kp LC(LG(RIGHT_ARROW))  &kp LC(LG(UP_ARROW))  &none  &kp ENTER
+&kp LEFT_SHIFT  &kp F1     &kp F2    &kp F3  &kp F12  &trans    &trans              &kp LC(LEFT_ARROW)  &kp LC(RIGHT_ARROW)  &kp LA(LG(LEFT_ARROW))  &kp LA(LG(RIGHT_ARROW))  &kp LG(LS(C_MUTE))
+&kp LGUI        &kp LCTRL  &kp LALT  &none   &none    &none     &kp RGUI            &kp LC(UP_ARROW)                                                                          &none
+      >;
 
-        default_layer {
-            bindings = <
-&kp Q             &kp W         &kp E         &kp R               &kp T                                               &kp Y        &kp U  &lt 5 I    &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F               &kp G        &kp LS(LG(S))           &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V               &kp B        &kp X                   &kp SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &kp MINUS
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 E  &lt 2 SPACE  &lt_to_layer_0 3 A      &kp BACKSPACE  &lt 1 ENTER                             &kp DEL
-            >;
+      sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
+    };
 
-            sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>, <&inc_dec_kp 0 0>;
-        };
-
-        FUNCTION {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans                       &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
-&trans  &trans  &trans  &trans  &trans  &trans      &kp F13  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
-&trans  &trans  &trans  &trans  &trans  &trans      &trans   &trans  &trans  &trans  &trans  &kp F11
-&trans  &trans  &trans  &trans  &trans  &trans      &trans   &trans                          &kp F12
-            >;
-        };
-
-        NUM {
-            bindings = <
-&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                                   &kp CARET         &kp AMPERSAND      &kp TILDE       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
-&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &kp LC(LA(KP_NUMBER_0))      &kp UNDERSCORE  &kp EXCLAMATION   &kp AT_SIGN        &kp HASH        &kp DOLLAR            &kp PERCENT
-&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL                    &trans          &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE       &kp BACKSLASH
-&trans                      &trans           &trans           &trans           &trans        &trans                       &trans          &trans                                                                     &kp PIPE
-            >;
-        };
-
-        ARROW {
-            bindings = <
-&kp ESCAPE      &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &trans                       &trans  &trans  &trans  &trans  &trans
-&kp HOME        &kp LEFT_ARROW          &kp DOWN_ARROW  &kp RIGHT_ARROW          &kp END  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-&kp LEFT_SHIFT  &kp LG(LS(LEFT_ARROW))  &trans          &kp LG(LS(RIGHT_ARROW))  &trans   &trans      &trans  &trans  &trans  &trans  &trans  &trans
-&trans          &trans                  &trans          &trans                   &trans   &trans      &trans  &trans                          &trans
-            >;
-
-            sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
-        };
-
-        MOUSE {
-            bindings = <
+    MOUSE {
+      bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans    &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans    &trans    &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                &trans
-            >;
-        };
+      >;
+    };
 
-        SCROLL {
-            bindings = <
+    SCROLL {
+      bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
-            >;
-        };
+      >;
+    };
 
-        layer_6 {
-            bindings = <
+    layer_6 {
+      bindings = <
 &trans  &trans        &trans        &trans        &trans                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
 &trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans        &trans        &trans        &trans        &trans
 &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
 &trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
-            >;
-        };
+      >;
     };
+  };
 };
