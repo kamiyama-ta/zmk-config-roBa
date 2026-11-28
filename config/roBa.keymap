@@ -29,7 +29,24 @@
   triggers-per-rotation = <7>;
 };
 
+// エンコーダー用に、マウススクロールの加速を切って1回ごとに一定量動くようにする
+&msc {
+  time-to-max-speed-ms = <0>;
+  acceleration-exponent = <0>;
+};
+
 / {
+  behaviors {
+    // 1クリックで1回だけスクロールを送る（16msごとの送信に対して24msだけ押す）
+    // 1回の量は MOVE_Y の値 x 16 / 1000 （200 なら約3段）
+    enc_scroll: enc_scroll {
+      compatible = "zmk,behavior-sensor-rotate";
+      #sensor-binding-cells = <0>;
+      bindings = <&msc MOVE_Y(200)>, <&msc MOVE_Y(-200)>;
+      tap-ms = <24>;
+    };
+  };
+
   keymap {
     compatible = "zmk,keymap";
 
@@ -41,7 +58,7 @@
 &kp LGUI          &mt LCTRL COMMA &mt LALT DOT  &lt 1 TAB   &lt 2 LANG1   &lt 3 LANG2    &mt RGUI SPACE   &kp BACKSPACE                         &mt RCTRL ESCAPE
       >;
 
-      sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>, <&inc_dec_kp 0 0>;
+      sensor-bindings = <&enc_scroll>, <&inc_dec_kp 0 0>;
     };
 
     SYMBOL {
