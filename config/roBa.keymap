@@ -9,7 +9,7 @@
 };
 
 &trackball {
-  automouse-layer = <4>;
+  automouse-layer = <0>;
   scroll-layers = <3 5>;
 
   // arrows {
@@ -23,6 +23,10 @@
   //   wait-ms = <5>;
   //   tap-ms = <5>;
   // };
+};
+
+&sensors {
+  triggers-per-rotation = <7>;
 };
 
 / {
